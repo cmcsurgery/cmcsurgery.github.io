@@ -526,3 +526,8 @@ main:has(> .hero:first-child){padding-top:0}
 .mb-body h3{margin:1.6rem 0 .4rem;font-size:1.1rem}
 .mb-body ul{margin:.3rem 0 1rem;padding-left:1.2em}
 .mb-body li{margin:.25rem 0}
+
+/* 2026-12-02 관련 학회, 외과중앙연구소, 지난 소식 */
+.soc-note{display:block;font-size:0.85rem;font-weight:300;color:var(--muted);margin-top:0.15rem}
+.soc-table td a{white-space:nowrap}
+.more-link{margin:-1.6rem 0 2.4rem;font-size:0.95rem}
