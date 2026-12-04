@@ -531,3 +531,10 @@ main:has(> .hero:first-child){padding-top:0}
 .soc-note{display:block;font-size:0.85rem;font-weight:300;color:var(--muted);margin-top:0.15rem}
 .soc-table td a{white-space:nowrap}
 .more-link{margin:-1.6rem 0 2.4rem;font-size:0.95rem}
+
+/* 2026-12-04 월례집담회: 표 옆에 포스터 */
+.mm-item{display:grid;grid-template-columns:minmax(0,1fr) 12rem;gap:0 1.5rem;align-items:start;margin:0.5rem 0 1rem}
+.mm-item .table-wrap{margin:0}
+.mm-item .gallery{display:block;margin:0}
+.mm-item .gallery li.doc img{aspect-ratio:auto;height:auto}
+@media (max-width:760px){.mm-item{grid-template-columns:1fr;gap:0.8rem}.mm-item .gallery{max-width:13rem}}
