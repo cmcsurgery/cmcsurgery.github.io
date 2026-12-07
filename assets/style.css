@@ -538,3 +538,7 @@ main:has(> .hero:first-child){padding-top:0}
 .mm-item .gallery{display:block;margin:0}
 .mm-item .gallery li.doc img{aspect-ratio:auto;height:auto}
 @media (max-width:760px){.mm-item{grid-template-columns:1fr;gap:0.8rem}.mm-item .gallery{max-width:13rem}}
+
+/* 2026-12-07 맨 위 메뉴 7개(외과중앙연구소 따로): 머리글 폭 맞춤. '찾아오시는 길'은 교실소개 메뉴와 맨 아래에 있다. */
+@media (min-width:1024px){.hdr-util{display:none}.gnb-top{padding:0 1rem}}
+@media (min-width:1024px) and (max-width:1199px){.gnb-top{padding:0 0.75rem}}
