@@ -9,6 +9,7 @@ import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateD
 const CFG = { apiKey: 'AIzaSyBwEvUiRXIYwGKFIbh2t85wByFVBsdsbng', authDomain: 'cmcsurgery-members.firebaseapp.com', projectId: 'cmcsurgery-members', storageBucket: 'cmcsurgery-members.firebasestorage.app', messagingSenderId: '715752124064', appId: '1:715752124064:web:882b1db39d8df3162223c5' };
 const ID_DOMAIN = 'member.cmcsurgery.github.io';
 const ADMIN_EMAIL = 'comaguitar@gmail.com';
+const CONTACT_MAIL = 'cumcgs@catholic.ac.kr'; // 교실 비서(외과학교실 사무실)
 const CONSOLE_USERS = 'https://console.firebase.google.com/project/cmcsurgery-members/authentication/users';
 
 const app = initializeApp(CFG);
@@ -74,7 +75,7 @@ function randomPw(n = 10) { const cs = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRS
 function scrollToApp() { const y = root.getBoundingClientRect().top + window.scrollY - 110; if (window.scrollY > y) window.scrollTo(0, y); }
 function privacyNote() {
   return h('details', { class: 'mb-privacy' }, h('summary', {}, '개인정보 안내'),
-    h('p', {}, '회원 게시판은 아이디(의사 면허번호), 관리자가 알아보기 위해 적어 둔 이름 메모, 계정을 만든 날짜와 최근 로그인 시각만 저장합니다. 연락처 같은 다른 개인정보는 받지 않습니다. 비밀번호는 암호화되어 Google Firebase에 저장되며 관리자도 볼 수 없습니다. 계정을 없애고 싶으시면 교실로 알려 주세요.'),
+    h('p', {}, '회원 게시판은 아이디(의사 면허번호), 관리자가 알아보기 위해 적어 둔 이름 메모, 계정을 만든 날짜와 최근 로그인 시각만 저장합니다. 연락처 같은 다른 개인정보는 받지 않습니다. 비밀번호는 암호화되어 Google Firebase에 저장되며 관리자도 볼 수 없습니다. 계정을 없애고 싶으시면 교실 비서(' + CONTACT_MAIL + ')에게 알려 주세요.'),
     h('p', {}, '관리: 가톨릭대학교 의과대학 외과학교실'));
 }
 
@@ -86,25 +87,38 @@ async function memberStatus(user) {
   try { const s = await getDoc(doc(db, 'members', user.uid)); if (!s.exists() || s.data().approved !== true) return 'pending'; return s.data().mustChange === true ? 'mustchange' : 'member'; } catch (e) { return 'pending'; }
 }
 function viewLogin(msg) {
-  const idIn = h('input', { type: 'text', id: 'mb-id', name: 'username', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', required: true });
+  const idIn = h('input', { type: 'text', id: 'mb-id', name: 'username', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', inputmode: 'numeric', placeholder: '의사 면허번호 (숫자만)', 'aria-describedby': 'mb-idguide', required: true });
   const pwIn = h('input', { type: 'password', id: 'mb-pw', name: 'password', autocomplete: 'current-password', required: true });
   const out = h('p', { class: 'mb-msg', role: 'alert' }, msg || '');
   const btn = h('button', { type: 'submit', class: 'mb-btn' }, '로그인');
   const form = h('form', { class: 'mb-login', onsubmit: async ev => {
     ev.preventDefault(); out.textContent = ''; btn.disabled = true;
     try { await signInWithEmailAndPassword(auth, idToEmail(idIn.value), pwIn.value); }
-    catch (e) { out.textContent = errMsg(e); btn.disabled = false; }
-  } }, h('label', { for: 'mb-id' }, '아이디'), idIn, h('label', { for: 'mb-pw' }, '비밀번호'), pwIn, btn, out);
+    catch (e) {
+      const c = (e && e.code) || '';
+      out.textContent = /invalid-credential|wrong-password|user-not-found|invalid-email|invalid-login/.test(c)
+        ? '아이디 또는 비밀번호가 맞지 않습니다. 아이디(의사 면허번호)가 아직 등록되지 않았을 수 있습니다. 교실 비서(' + CONTACT_MAIL + ')에게 문의해 주세요.'
+        : errMsg(e);
+      btn.disabled = false;
+    }
+  } }, h('label', { for: 'mb-id' }, '아이디 (의사 면허번호)'), idIn, h('label', { for: 'mb-pw' }, '비밀번호'), pwIn, btn, out);
   root.replaceChildren(h('div', { class: 'mb-box' }, h('h2', {}, '회원 로그인'),
-    h('p', { class: 'mb-help' }, '외과학교실 교실원 전용 게시판입니다. 아이디는 의사 면허번호입니다. 첫 비밀번호는 교실 안내를 확인해 주시고, 처음 로그인하면 새 비밀번호를 정해 주세요.'),
+    h('p', { class: 'mb-help' }, '외과학교실 교실원 전용 게시판입니다.'),
+    h('div', { class: 'mb-idguide', id: 'mb-idguide' },
+      h('p', { class: 'mb-idguide-main' }, '아이디는 ', h('strong', {}, '의사 면허번호'), '입니다.'),
+      h('p', {}, '면허번호 숫자만 넣어 주세요. 첫 비밀번호는 교실 안내를 확인해 주시고, 처음 로그인하면 새 비밀번호를 정해 주세요.')),
     form,
-    h('p', { class: 'mb-note' }, '비밀번호를 잊으셨으면 교실로 문의해 주세요. 공용 컴퓨터에서는 다 보신 뒤 꼭 로그아웃해 주세요.'),
+    h('div', { class: 'mb-contact' },
+      h('p', {}, h('strong', {}, '아이디가 등록되어 있지 않으면 교실 비서에게 메일로 문의해 주세요.')),
+      h('p', { class: 'mb-contact-mail' }, '메일: ', h('a', { href: 'mailto:' + CONTACT_MAIL }, CONTACT_MAIL)),
+      h('p', { class: 'mb-contact-sub' }, '메일에 이름과 병원을 적어 주세요. 로그인이 안 되거나 비밀번호를 잊으셨을 때도 이 주소로 문의해 주세요.')),
+    h('p', { class: 'mb-note' }, '공용 컴퓨터에서는 다 보신 뒤 꼭 로그아웃해 주세요.'),
     privacyNote()));
 }
 function viewPending(user) {
   const google = user.providerData.some(p => p.providerId === 'google.com');
   root.replaceChildren(h('div', { class: 'mb-box' }, h('h2', {}, '열람 권한이 없습니다'),
-    h('p', {}, google ? '이 구글 계정으로는 회원 게시판을 볼 수 없습니다. 교실에서 받은 아이디로 로그인해 주세요.' : '이 계정은 지금 열람 권한이 없습니다. 교실로 문의해 주세요.'),
+    h('p', {}, google ? '이 구글 계정으로는 회원 게시판을 볼 수 없습니다. 교실에서 받은 아이디로 로그인해 주세요.' : '이 계정은 지금 열람 권한이 없습니다. 교실 비서(' + CONTACT_MAIL + ')에게 문의해 주세요.'),
     h('button', { type: 'button', class: 'mb-btn', onclick: () => signOut(auth) }, '로그아웃')));
 }
 async function viewBoard(user, status) {

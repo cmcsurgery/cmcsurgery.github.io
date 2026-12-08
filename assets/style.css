@@ -542,3 +542,15 @@ main:has(> .hero:first-child){padding-top:0}
 /* 2026-12-07 맨 위 메뉴 7개(외과중앙연구소 따로): 머리글 폭 맞춤. '찾아오시는 길'은 교실소개 메뉴와 맨 아래에 있다. */
 @media (min-width:1024px){.hdr-util{display:none}.gnb-top{padding:0 1rem}}
 @media (min-width:1024px) and (max-width:1199px){.gnb-top{padding:0 0.75rem}}
+
+/* 회원 로그인 안내 강조 (2026-12-08): 아이디 설명 상자, 교실 비서 문의 상자 */
+.mb-idguide{margin:.8rem 0 1.1rem;padding:.9rem 1.1rem;border:2px solid var(--primary);border-radius:8px;background:var(--bg)}
+.mb-idguide p{margin:.25rem 0;line-height:1.6}
+.mb-idguide .mb-idguide-main{font-size:1.3rem;font-weight:500;color:var(--text);margin-bottom:.4rem}
+.mb-idguide-main strong{color:var(--primary);font-weight:700}
+.mb-login label[for=mb-id]{font-weight:700}
+.mb-contact{margin:1.3rem 0 .4rem;padding:.85rem 1.1rem;border-left:4px solid var(--accent);border-radius:4px;background:var(--bg)}
+.mb-contact p{margin:.2rem 0;line-height:1.6}
+.mb-contact .mb-contact-mail{font-size:1.15rem;font-weight:500}
+.mb-contact-mail a{color:var(--primary);word-break:break-all}
+.mb-contact .mb-contact-sub{color:var(--muted);font-size:.92rem}
