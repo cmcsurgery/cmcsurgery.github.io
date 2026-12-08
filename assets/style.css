@@ -560,3 +560,14 @@ main:has(> .hero:first-child){padding-top:0}
   .sub-tabs-in:has(> a:nth-child(10)) a { padding: 0 0.75rem; }
   .sub-tabs-in:has(> a:nth-child(10)) .sub-home { padding: 0 0.9rem; }
 }
+
+/* 교실원 최신 논문 (2026-12-08) */
+.nl-src{display:block;margin-top:0.45rem;color:var(--primary);font-size:0.9rem;font-weight:500}
+.paper-info{max-width:46rem;margin:2.4rem 0 0;padding:1.3rem 1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.paper-info h2{margin:0 0 0.9rem;padding:0;border:0;font-size:1.05rem;font-weight:500}
+.paper-info dl{display:grid;grid-template-columns:4.5em 1fr;gap:0.5rem 1rem;margin:0}
+.paper-info dt{color:var(--muted);font-weight:500}
+.paper-info dd{margin:0;line-height:1.65;overflow-wrap:anywhere}
+.paper-info strong{font-weight:700}
+.paper-info .pi-note{margin:1.1rem 0 0;color:var(--muted);font-size:0.9rem;line-height:1.6}
+@media (max-width:600px){.paper-info{padding:1.1rem 1rem}.paper-info dl{grid-template-columns:1fr;gap:0.15rem}.paper-info dd{margin-bottom:0.55rem}}
