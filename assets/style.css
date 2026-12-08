@@ -594,3 +594,32 @@ main:has(> .hero:first-child){padding-top:0}
 .fac[id]{scroll-margin-top:6rem}
 .fac:target img{outline:2px solid var(--primary);outline-offset:2px}
 @media (max-width:600px){.paper-key{padding:1rem}.pp-name .pp-role{display:block;margin-left:0}}
+
+/* 교실원 논문 연도별 정리, 연도별 전체 목록, 교수진 진료 분야 (2026-12-08 밤) */
+.year-nav{display:flex;flex-wrap:wrap;gap:0.3rem 1.1rem;align-items:baseline;margin:1.4rem 0 0;padding:0.75rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.year-nav span{color:var(--muted);font-size:0.95rem}
+.year-nav a{font-weight:500}
+.year-nav a[aria-current]{color:var(--text);font-weight:700;text-decoration:none}
+.year-h{margin:2.6rem 0 0;padding:0 0 0.5rem;font-size:1.35rem;font-weight:700;letter-spacing:-0.02em;border-bottom:1px solid var(--text);scroll-margin-top:6rem}
+.year-none{margin:0.9rem 0 0;color:var(--muted)}
+.year-more{margin:0.9rem 0 0;font-weight:500}
+.pub-month{margin:2.2rem 0 0;padding:0 0 0.45rem;font-size:1.1rem;font-weight:700;border-bottom:1px solid var(--text);scroll-margin-top:6rem}
+.pub-month span{margin-left:0.3rem;color:var(--muted);font-size:0.92rem;font-weight:400}
+.pub-list{list-style:none;margin:0;padding:0}
+.pub-list li{padding:0.9rem 0;border-bottom:1px solid var(--border);scroll-margin-top:6rem}
+.pub-ko{display:block;font-weight:700;line-height:1.6}
+.pub-en{display:block;margin-top:0.2rem;color:var(--muted);font-size:0.93rem;line-height:1.55;overflow-wrap:anywhere}
+.pub-meta{display:block;margin-top:0.35rem;color:var(--muted);font-size:0.92rem;line-height:1.6}
+.pub-mem{display:block;margin-top:0.3rem;font-size:0.95rem;line-height:1.7}
+.pub-mem .pm-role{margin-left:0.1rem;color:var(--muted);font-size:0.9rem}
+.pub-links{display:flex;flex-wrap:wrap;gap:0.2rem 1rem;margin-top:0.35rem;font-size:0.92rem}
+.spec-sec{margin:3rem 0 0}
+.spec-sec h2{margin:0;padding:0 0 0.5rem;font-size:1.25rem;font-weight:700;letter-spacing:-0.02em;border-bottom:1px solid var(--text)}
+.spec-sec .note{margin-top:0.8rem}
+.spec-hosp{margin:1.6rem 0 0;font-size:1.05rem;font-weight:700}
+.spec-list{margin:0.4rem 0 0;padding:0}
+.spec-list div{display:grid;grid-template-columns:11em 1fr;gap:0 1rem;padding:0.6rem 0;border-bottom:1px solid var(--border)}
+.spec-list dt{font-weight:700;line-height:1.65}
+.spec-list dt span{margin-left:0.35rem;color:var(--muted);font-size:0.9rem;font-weight:400}
+.spec-list dd{margin:0;line-height:1.65}
+@media (max-width:600px){.spec-list div{grid-template-columns:1fr;gap:0.15rem}.year-h{font-size:1.25rem}}
