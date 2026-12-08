@@ -571,3 +571,26 @@ main:has(> .hero:first-child){padding-top:0}
 .paper-info strong{font-weight:700}
 .paper-info .pi-note{margin:1.1rem 0 0;color:var(--muted);font-size:0.9rem;line-height:1.6}
 @media (max-width:600px){.paper-info{padding:1.1rem 1rem}.paper-info dl{grid-template-columns:1fr;gap:0.15rem}.paper-info dd{margin-bottom:0.55rem}}
+
+/* 교실원 최신 논문: 일반인용 기사 구성, 참여 교실원, 교수진 바로가기 (2026-12-08 저녁) */
+.paper-body h2{margin:2.2rem 0 0.7rem;padding:0;border:0;font-size:1.2rem;font-weight:700;letter-spacing:-0.02em}
+.paper-body .lead{margin:0 0 1.2rem;font-size:1.06rem;font-weight:500}
+.paper-key{margin:0 0 1.8rem;padding:1.1rem 1.3rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.paper-key h2{margin:0 0 0.5rem;font-size:1rem;font-weight:500;color:var(--muted);letter-spacing:0}
+.paper-key ul{margin:0;padding-left:1.2em}
+.paper-key li{margin:0.3rem 0;line-height:1.75}
+.paper-people{max-width:46rem;margin:2.6rem 0 0}
+.paper-people h2{margin:0;padding:0 0 0.5rem;font-size:1.2rem;font-weight:700;letter-spacing:-0.02em;border-bottom:1px solid var(--text)}
+.paper-people ul{list-style:none;margin:0;padding:0}
+.paper-people li{padding:0.9rem 0;border-bottom:1px solid var(--border)}
+.pp-name{margin:0;line-height:1.6}
+.pp-name strong{margin-right:0.35rem;font-weight:700}
+.pp-name .pp-role{margin-left:0.35rem;color:var(--muted);font-size:0.95rem}
+.pp-spec{margin:0.3rem 0 0;font-size:0.97rem;line-height:1.7}
+.pp-spec span{margin-right:0.3rem;color:var(--muted)}
+.pp-links{margin:0.3rem 0 0;font-size:0.95rem}
+.pp-note{margin:0.8rem 0 0;color:var(--muted);font-size:0.9rem;line-height:1.6}
+.nl-mem{display:block;margin-top:0.35rem;color:var(--muted);font-size:0.92rem;line-height:1.6}
+.fac[id]{scroll-margin-top:6rem}
+.fac:target img{outline:2px solid var(--primary);outline-offset:2px}
+@media (max-width:600px){.paper-key{padding:1rem}.pp-name .pp-role{display:block;margin-left:0}}
