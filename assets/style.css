@@ -554,3 +554,9 @@ main:has(> .hero:first-child){padding-top:0}
 .mb-contact .mb-contact-mail{font-size:1.15rem;font-weight:500}
 .mb-contact-mail a{color:var(--primary);word-break:break-all}
 .mb-contact .mb-contact-sub{color:var(--muted);font-size:.92rem}
+
+/* 학과소개처럼 탭이 많은 줄은 PC에서 한 줄에 다 보이게 (2026-12-08) */
+@media (min-width: 1024px) {
+  .sub-tabs-in:has(> a:nth-child(10)) a { padding: 0 0.75rem; }
+  .sub-tabs-in:has(> a:nth-child(10)) .sub-home { padding: 0 0.9rem; }
+}
