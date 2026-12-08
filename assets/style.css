@@ -206,7 +206,7 @@ strong,b,th,.btn,.faq summary,.nav a[aria-current="page"]{font-weight:500}
 .org-split::before{content:"";position:absolute;top:0;left:25%;right:25%;height:1.6rem;border:2px solid var(--border);border-bottom:0}
 .org-split .org-box{display:block}
 .org-date{color:var(--muted);font-size:0.9rem;text-align:right;margin:0.6rem 0 0}
-@media (max-width:640px){.org-split{grid-template-columns:1fr;padding-top:0;gap:0.8rem}.org-split::before{display:none}.org-top{grid-template-columns:1fr;gap:0.8rem}.org-top .org-head,.org-top .org-audit{grid-column:1;margin-left:0}.org-top .org-audit::before{display:none}.org-box{min-width:0;width:100%}.org-list li span{width:7em}}
+@media (max-width:640px){.org-split{grid-template-columns:1fr;padding-top:0;gap:0.8rem}.org-split::before{display:none}.org-top{grid-template-columns:1fr;gap:0.8rem}.org-top .org-head,.org-top .org-audit{grid-column:1;margin-left:0}.org-top .org-audit::before{display:none}.org-box{min-width:0;width:100%}.org-list li span{width:8.5em}}
 /* 교수진 사진 */
 .fac-list{display:flex;flex-wrap:wrap;gap:0.7rem 0.6rem}
 .fac{margin:0;width:56px;text-align:center}
