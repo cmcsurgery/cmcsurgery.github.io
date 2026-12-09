@@ -623,3 +623,25 @@ main:has(> .hero:first-child){padding-top:0}
 .spec-list dt span{margin-left:0.35rem;color:var(--muted);font-size:0.9rem;font-weight:400}
 .spec-list dd{margin:0;line-height:1.65}
 @media (max-width:600px){.spec-list div{grid-template-columns:1fr;gap:0.15rem}.year-h{font-size:1.25rem}}
+/* 교수별 페이지 (2026-12-09): 사진과 기본 정보, 병원 의료진 소개·진료 예약 단추, 소개, 쉬운 말 기사, 논문 목록 */
+.prof-head{display:grid;grid-template-columns:112px 1fr;gap:1.5rem;align-items:start;max-width:46rem;margin:0.4rem 0 0}
+.prof-photo{display:block;width:112px;height:150px;object-fit:cover;border:1px solid var(--border);border-radius:4px;background:var(--bg)}
+.prof-dl{margin:0;padding:0;border-top:1px solid var(--border)}
+.prof-dl div{display:grid;grid-template-columns:5.4em 1fr;gap:0 0.9rem;padding:0.45rem 0;border-bottom:1px solid var(--border)}
+.prof-dl dt{color:var(--muted);font-size:0.95rem;line-height:1.7}
+.prof-dl dd{margin:0;line-height:1.7}
+.prof-btns{margin:1.1rem 0 0}
+.prof-sec{max-width:46rem;margin:2.6rem 0 0}
+.prof-sec h2{margin:0;padding:0 0 0.5rem;font-size:1.2rem;font-weight:700;letter-spacing:-0.02em;border-bottom:1px solid var(--text)}
+.prof-sec h2 span{margin-left:0.4rem;color:var(--muted);font-size:0.92rem;font-weight:400}
+.prof-sec > p{margin:0.9rem 0 0;line-height:1.85}
+.prof-sec .year-nav{margin-top:0.9rem}
+.prof-sec .pub-month{scroll-margin-top:6rem}
+.prof .note{max-width:46rem}
+.pub-meta .pub-role{color:var(--text);font-weight:500}
+@media (max-width:560px){.prof-head{grid-template-columns:84px 1fr;gap:1rem}.prof-photo{width:84px;height:112px}.prof-dl div{grid-template-columns:4.6em 1fr;gap:0 0.6rem}}
+/* 교수진 카드: 사진·이름은 교수별 페이지, 아래 작은 글자는 병원 의료진 소개 */
+.fac figcaption a{color:inherit;text-decoration:none}
+.fac figcaption a:hover,.fac figcaption a:focus-visible{text-decoration:underline;text-underline-offset:0.2em}
+.fac-doc{display:block;margin:0.15rem -8px 0;font-size:0.7rem;line-height:1.3;white-space:nowrap;color:var(--muted);text-decoration:underline;text-underline-offset:0.15em}
+.fac-doc:hover{color:var(--primary)}
