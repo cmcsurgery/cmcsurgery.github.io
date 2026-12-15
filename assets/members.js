@@ -8,7 +8,8 @@ import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateD
 
 const CFG = { apiKey: 'AIzaSyBwEvUiRXIYwGKFIbh2t85wByFVBsdsbng', authDomain: 'cmcsurgery-members.firebaseapp.com', projectId: 'cmcsurgery-members', storageBucket: 'cmcsurgery-members.firebasestorage.app', messagingSenderId: '715752124064', appId: '1:715752124064:web:882b1db39d8df3162223c5' };
 const ID_DOMAIN = 'member.cmcsurgery.github.io';
-const ADMIN_EMAIL = 'comaguitar@gmail.com';
+// 회원 게시판 관리자(운영진 서호석, 정규성, 진제현). 바꿀 때는 tools/firestore.rules의 isAdmin()도 함께 고친다.
+const ADMIN_EMAILS = ['comaguitar@gmail.com', 'jgs5950@gmail.com', 'drjhchin90@gmail.com'];
 const CONTACT_MAIL = 'cumcgs@catholic.ac.kr'; // 교실 비서(외과학교실 사무실)
 const CONSOLE_USERS = 'https://console.firebase.google.com/project/cmcsurgery-members/authentication/users';
 
@@ -36,7 +37,7 @@ function h(tag, attrs, ...kids) {
 const ID_RE = /^[a-z0-9][a-z0-9._-]{2,29}$/;
 const idToEmail = id => String(id).trim().toLowerCase() + '@' + ID_DOMAIN;
 const emailToId = em => String(em || '').endsWith('@' + ID_DOMAIN) ? String(em).slice(0, -(ID_DOMAIN.length + 1)) : String(em || '');
-const isAdminUser = u => !!u && u.email === ADMIN_EMAIL && u.emailVerified && u.providerData.some(p => p.providerId === 'google.com');
+const isAdminUser = u => !!u && ADMIN_EMAILS.includes(u.email) && u.emailVerified && u.providerData.some(p => p.providerId === 'google.com');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function fmtDate(ts) { if (!ts) return ''; const d = ts.toDate ? ts.toDate() : new Date(ts); return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
 function inlineFmt(s) {
@@ -314,7 +315,7 @@ async function adminMembers(area, notice) {
     h('h2', {}, '회원 계정 만들기'),
     h('label', { for: 'am-id' }, '아이디'), idIn,
     h('label', { for: 'am-pw' }, '첫 비밀번호 (6자 이상)'), h('div', { class: 'ad-row' }, pwIn, h('button', { type: 'button', class: 'mb-link', onclick: () => { pwIn.value = randomPw(); } }, '자동으로 만들기')),
-    h('label', { for: 'am-memo' }, '메모 (이름 등, 교수님만 보는 칸)'), memoIn,
+    h('label', { for: 'am-memo' }, '메모 (이름 등, 관리자만 보는 칸)'), memoIn,
     h('label', { class: 'ad-row' }, mcIn, ' 첫 로그인 때 새 비밀번호를 정하게 하기'),
     createBtn, out);
   const bulkIn = h('textarea', { id: 'am-bulk', rows: '8', placeholder: '한 줄에 한 명: 아이디, 첫 비밀번호, 메모\n예: 123456, 19900101, 홍길동 (서울성모 전공의)\n엑셀에서 세 칸을 복사해 붙여 넣어도 됩니다.' });
