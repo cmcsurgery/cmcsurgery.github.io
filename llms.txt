@@ -21,7 +21,7 @@
 ## 학과소개
 
 - [학과 안내](https://surgery.catholic.ac.kr/ko/faculty/): 가톨릭대학교 의과대학 외과학교실의 8개 학과와 교수진을 안내합니다.
-- [간담췌학과](https://surgery.catholic.ac.kr/ko/faculty/hbp/): 가톨릭대학교 의과대학 외과학교실 간담췌학과의 진료 분야와 병원별 교수진입니다.
+- [간담췌학과](https://surgery.catholic.ac.kr/ko/faculty/hbp/): 가톨릭대학교 의과대학 외과학교실 간담췌학과의 학과장 인사말, 학과 소개, 병원별 교수진입니다.
 - [갑상선내분비학과](https://surgery.catholic.ac.kr/ko/faculty/endocrine/): 가톨릭대학교 의과대학 외과학교실 갑상선내분비학과의 학과 소개와 병원별 교수진입니다.
 - [대장항문학과](https://surgery.catholic.ac.kr/ko/faculty/colorectal/): 가톨릭대학교 의과대학 외과학교실 대장항문학과의 학과장 인사말, 학과 소개, 병원별 교수진입니다.
 - [소아학과](https://surgery.catholic.ac.kr/ko/faculty/pediatric/): 가톨릭대학교 의과대학 외과학교실 소아학과의 진료 분야와 병원별 교수진입니다.
