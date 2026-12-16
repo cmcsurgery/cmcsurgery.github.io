@@ -8,8 +8,8 @@ import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateD
 
 const CFG = { apiKey: 'AIzaSyBwEvUiRXIYwGKFIbh2t85wByFVBsdsbng', authDomain: 'cmcsurgery-members.firebaseapp.com', projectId: 'cmcsurgery-members', storageBucket: 'cmcsurgery-members.firebasestorage.app', messagingSenderId: '715752124064', appId: '1:715752124064:web:882b1db39d8df3162223c5' };
 const ID_DOMAIN = 'member.cmcsurgery.github.io';
-// 회원 게시판 관리자(운영진 서호석, 정규성, 진제현). 바꿀 때는 tools/firestore.rules의 isAdmin()도 함께 고친다.
-const ADMIN_EMAILS = ['comaguitar@gmail.com', 'jgs5950@gmail.com', 'drjhchin90@gmail.com'];
+// 회원 게시판 관리자(운영진 서호석, 정규성, 진제현, 서지원). 바꿀 때는 tools/firestore.rules의 isAdmin()도 함께 고친다.
+const ADMIN_EMAILS = ['comaguitar@gmail.com', 'jgs5950@gmail.com', 'drjhchin90@gmail.com', 'icanbejiwon@gmail.com'];
 const CONTACT_MAIL = 'cumcgs@catholic.ac.kr'; // 교실 비서(외과학교실 사무실)
 const CONSOLE_USERS = 'https://console.firebase.google.com/project/cmcsurgery-members/authentication/users';
 
